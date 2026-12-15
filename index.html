@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallety — Your Money. Your Control. Your Future.</title>
+  <meta
+    name="description"
+    content="Wallety is a future personal finance product designed to make tracking spending, budgeting, savings, and financial understanding simpler."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       BASE / TOKENS
+       ========================================================= */
+    :root {
+      --primary: #635bdb;
+      --secondary: #827bf0;
+      --navy: #172033;
+      --bg: #f7f8fc;
+      --white: #ffffff;
+      --green: #159b72;
+      --muted: #7b8498;
+      --border: rgba(23, 32, 51, 0.08);
+      --shadow: 0 20px 60px rgba(23, 32, 51, 0.08);
+      --shadow-strong: 0 30px 80px rgba(23, 32, 51, 0.16);
+      --radius: 24px;
+      --radius-lg: 36px;
+      --gradient: linear-gradient(135deg, #635bdb 0%, #827bf0 55%, #b7b2ff 100%);
+      --gradient-soft: linear-gradient(135deg, rgba(99, 91, 219, 0.12), rgba(130, 123, 240, 0.04));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--navy);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    section {
+      scroll-margin-top: 90px;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 248, 252, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 8px 30px rgba(23, 32, 51, 0.06);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--gradient);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 10px 24px rgba(99, 91, 219, 0.28);
+    }
+
+    .brand-name {
+      font-size: 20px;
+    }
+
+    .nav-links {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-inline: auto;
+    }
+
+    .nav-menu a,
+    .nav-contact {
+      font-size: 14px;
+      font-weight: 600;
+      color: #3b445a;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-contact:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       BUTTONS
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--gradient);
+      box-shadow: 0 16px 34px rgba(99, 91, 219, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 42px rgba(99, 91, 219, 0.34);
+    }
+
+    .btn-secondary {
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 91, 219, 0.24);
+      box-shadow: 0 14px 34px rgba(23, 32, 51, 0.08);
+    }
+
+    .btn-small {
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 13px;
+    }
+
+    .btn-white {
+      color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 18px 38px rgba(23, 32, 51, 0.18);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       EYEBROW
+       ========================================================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-bottom: 18px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(99, 91, 219, 0.09);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .eyebrow.light {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      padding-top: 130px;
+      padding-bottom: 110px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(130, 123, 240, 0.22), transparent 34%),
+        radial-gradient(circle at 20% 80%, rgba(99, 91, 219, 0.08), transparent 30%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      align-items: center;
+      gap: 70px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 22px;
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      display: block;
+      background: linear-gradient(135deg, #635bdb 0%, #827bf0 45%, #ef6aa8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 560px;
+      margin: 0 0 30px;
+      color: #4e5770;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .note-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(21, 155, 114, 0.12);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 91, 219, 0.32), transparent 68%);
+      filter: blur(10px);
+      z-index: 0;
+    }
+
+    .hero-reference-crop {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 500px);
+      aspect-ratio: 4 / 5;
+      margin-left: auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .hero-reference-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 92% center;
+    }
+
+    .preview-badge,
+    .showcase-badge {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(23, 32, 51, 0.78);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(10px);
+    }
+
+    .preview-badge {
+      right: 18px;
+      bottom: 18px;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      min-width: 170px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 42px rgba(23, 32, 51, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .floating-balance {
+      left: 0;
+      top: 10%;
+    }
+
+    .floating-income {
+      right: 0;
+      bottom: 12%;
+    }
+
+    .floating-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .floating-card strong {
+      display: block;
+      margin: 4px 0;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .floating-positive {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       SECTION HEADINGS
+       ========================================================= */
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 46px;
+    }
+
+    .section-heading.centered {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.05em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: #5b647a;
+      font-size: 16px;
+    }
+
+    /* =========================================================
+       PRINCIPLES / INTRO
+       ========================================================= */
+    .intro-section {
+      background: var(--white);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .principle-card,
+    .feature-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .principle-card:hover,
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(99, 91, 219, 0.2);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 18px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(99, 91, 219, 0.1);
+    }
+
+    .icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .principle-card h3,
+    .feature-card h3,
+    .showcase-label h3,
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .principle-card p,
+    .feature-card p,
+    .showcase-label p,
+    .step-card p {
+      margin: 0;
+      color: #5b647a;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       PROBLEM / VISION
+       ========================================================= */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .challenge-column h2,
+    .vision-card h2,
+    .platform-copy h2,
+    .privacy-copy h2 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.07;
+      letter-spacing: -0.05em;
+    }
+
+    .challenge-column p,
+    .vision-card p,
+    .platform-copy p,
+    .privacy-copy p {
+      margin: 0 0 20px;
+      color: #5b647a;
+    }
+
+    .challenge-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .challenge-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #3f4860;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .challenge-list svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .vision-card {
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.2), transparent 30%),
+        linear-gradient(135deg, #4f47c7 0%, #635bdb 45%, #827bf0 100%);
+      box-shadow: 0 30px 70px rgba(99, 91, 219, 0.3);
+    }
+
+    .vision-card p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .vision-highlight {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .vision-highlight svg {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+    }
+
+    /* =========================================================
+       SHOWCASE
+       ========================================================= */
+    .showcase-section {
+      background: var(--white);
+    }
+
+    .showcase-art {
+      position: relative;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(130, 123, 240, 0.38), transparent 32%),
+        linear-gradient(135deg, #eef0ff 0%, #f7f8fc 50%, #e8f7fb 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .showcase-art img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(23, 32, 51, 0.12);
+    }
+
+    .showcase-badge {
+      left: 44px;
+      top: 44px;
+    }
+
+    .showcase-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .showcase-label {
+      display: flex;
+      gap: 14px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .showcase-label svg {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       FEATURES
+       ========================================================= */
+    .features-section {
+      background: var(--bg);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .features-grid .feature-card {
+      background: var(--white);
+    }
+
+    .feature-disclaimer {
+      max-width: 760px;
+      margin: 28px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       HOW IT WORKS
+       ========================================================= */
+    .how-section {
+      background: var(--white);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      display: inline-flex;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .step-preview {
+      height: 110px;
+      margin-bottom: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(23, 32, 51, 0.05);
+    }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mini-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .mini-dot.purple {
+      background: var(--primary);
+    }
+
+    .mini-dot.green {
+      background: var(--green);
+    }
+
+    .mini-dot.pink {
+      background: #ef6aa8;
+    }
+
+    .mini-line {
+      height: 8px;
+      flex: 1;
+      border-radius: 999px;
+      background: #e8ebf4;
+    }
+
+    .mini-line.short {
+      max-width: 65%;
+    }
+
+    .chart-preview {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .chart-preview span {
+      flex: 1;
+      border-radius: 8px 8px 4px 4px;
+      background: var(--gradient);
+    }
+
+    .progress-preview {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8ebf4;
+      overflow: hidden;
+    }
+
+    .progress-track span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--gradient);
+    }
+
+    .progress-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       PLATFORMS
+       ========================================================= */
+    .platforms-section {
+      background: var(--bg);
+    }
+
+    .platform-layout {
+      align-items: center;
+    }
+
+    .platform-list {
+      display: grid;
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .platform-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .platform-item svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .platform-visual {
+      position: relative;
+      min-height: 500px;
+    }
+
+    .device {
+      position: absolute;
+      padding: 10px;
+      border-radius: 24px;
+      background: #172033;
+      box-shadow: 0 30px 70px rgba(23, 32, 51, 0.24);
+    }
+
+    .device-screen {
+      height: 100%;
+      border-radius: 16px;
+      background: var(--bg);
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .mini-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .mini-brand {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .mini-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(99, 91, 219, 0.1);
+      color: var(--primary);
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .mini-dashboard {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-balance,
+    .mini-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .mini-balance span,
+    .mini-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mini-balance strong,
+    .mini-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .mini-chart {
+      height: 96px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .mini-chart span {
+      flex: 1;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--gradient);
+    }
+
+    .mini-bar {
+      height: 8px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: #e8ebf4;
+      overflow: hidden;
+    }
+
+    .mini-bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--gradient);
+    }
+
+    .mini-sparkline {
+      height: 42px;
+      margin-top: 12px;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, transparent 0 35%, rgba(99, 91, 219, 0.25) 35% 45%, transparent 45% 55%, rgba(99, 91, 219, 0.45) 55% 65%, transparent 65%),
+        linear-gradient(180deg, rgba(99, 91, 219, 0.12), transparent);
+    }
+
+    .laptop {
+      width: 460px;
+      height: 300px;
+      left: 0;
+      top: 40px;
+    }
+
+    .laptop .device-screen {
+      height: 100%;
+    }
+
+    .tablet {
+      width: 220px;
+      height: 300px;
+      right: 20px;
+      bottom: 0;
+    }
+
+    .phone {
+      width: 150px;
+      height: 290px;
+      right: 190px;
+      bottom: -20px;
+      padding: 8px;
+      border-radius: 26px;
+    }
+
+    /* =========================================================
+       PRIVACY
+       ========================================================= */
+    .privacy-section {
+      background: var(--white);
+    }
+
+    .privacy-card {
+      padding: 46px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(99, 91, 219, 0.1), transparent 32%),
+        var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .privacy-copy {
+      max-width: 720px;
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 28px 0 18px;
+    }
+
+    .privacy-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .privacy-item svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       CTA
+       ========================================================= */
+    .cta-section {
+      padding-top: 40px;
+    }
+
+    .cta-card {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 40px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.18), transparent 30%),
+        linear-gradient(135deg, #4a43bd 0%, #635bdb 45%, #827bf0 100%);
+      box-shadow: 0 34px 80px rgba(99, 91, 219, 0.34);
+    }
+
+    .cta-glow {
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      filter: blur(10px);
+    }
+
+    .cta-card h2 {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto 16px;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.055em;
+    }
+
+    .cta-card p {
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cta-card .btn {
+      position: relative;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .footer {
+      padding: 64px 0 28px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 34px;
+    }
+
+    .footer-brand p {
+      max-width: 320px;
+      margin: 16px 0 0;
+      color: #5b647a;
+      font-size: 14px;
+    }
+
+    .footer-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .footer-column h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    .footer-column a,
+    .footer-column span {
+      color: #5b647a;
+      transition: color 0.2s ease;
+    }
+
+    .footer-column a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 46px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       ANIMATIONS
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-card {
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    .floating-income {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes floatCard {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .floating-card {
+        animation: none;
+      }
+
+      .btn,
+      .principle-card,
+      .feature-card {
+        transition: none;
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        gap: 44px;
+      }
+
+      .laptop {
+        width: 400px;
+      }
+
+      .phone {
+        right: 150px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 82px;
+        left: 20px;
+        right: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 20px;
+        border-radius: 24px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(23, 32, 51, 0.16);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin: 0;
+      }
+
+      .nav-menu a {
+        padding: 10px 12px;
+        border-radius: 12px;
+      }
+
+      .nav-menu a:hover {
+        background: var(--bg);
+      }
+
+      .nav-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-actions .btn,
+      .nav-contact {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-grid,
+      .two-column,
+      .platform-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 90px;
+        padding-bottom: 80px;
+      }
+
+      .hero-visual {
+        min-height: auto;
+        padding-bottom: 40px;
+      }
+
+      .hero-reference-crop {
+        margin-inline: auto;
+      }
+
+      .floating-balance {
+        left: 4%;
+      }
+
+      .floating-income {
+        right: 4%;
+      }
+
+      .principles-grid,
+      .features-grid,
+      .steps-grid,
+      .showcase-labels {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .platform-visual {
+        min-height: 420px;
+        margin-top: 24px;
+      }
+
+      .laptop {
+        width: 70%;
+        height: 240px;
+        left: 0;
+        top: 20px;
+      }
+
+      .tablet {
+        width: 34%;
+        height: 240px;
+        right: 0;
+        bottom: 0;
+      }
+
+      .phone {
+        width: 26%;
+        height: 230px;
+        right: 28%;
+        bottom: -10px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(42px, 13vw, 58px);
+      }
+
+      .hero-lead {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-reference-crop {
+        aspect-ratio: 3 / 4;
+        border-radius: 28px;
+      }
+
+      .floating-card {
+        min-width: 140px;
+        padding: 11px 13px;
+      }
+
+      .floating-card strong {
+        font-size: 16px;
+      }
+
+      .floating-balance {
+        left: 0;
+        top: 4%;
+      }
+
+      .floating-income {
+        right: 0;
+        bottom: 6%;
+      }
+
+      .principles-grid,
+      .features-grid,
+      .steps-grid,
+      .showcase-labels,
+      .privacy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vision-card,
+      .privacy-card,
+      .cta-card {
+        padding: 30px 22px;
+      }
+
+      .showcase-art {
+        padding: 14px;
+        border-radius: 26px;
+      }
+
+      .showcase-badge {
+        left: 22px;
+        top: 22px;
+        font-size: 10px;
+      }
+
+      .platform-visual {
+        min-height: 340px;
+      }
+
+      .laptop {
+        width: 86%;
+        height: 190px;
+        top: 0;
+      }
+
+      .tablet {
+        width: 42%;
+        height: 190px;
+        right: 0;
+        bottom: 0;
+      }
+
+      .phone {
+        width: 34%;
+        height: 180px;
+        right: 32%;
+        bottom: -14px;
+      }
+
+      .mini-balance strong,
+      .mini-card strong {
+        font-size: 14px;
+      }
+
+      .mini-chart {
+        height: 70px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="brand" aria-label="Wallety home">
+        <span class="brand-mark">W</span>
+        <span class="brand-name">Wallety</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <div class="nav-menu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#platforms">Platforms</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#contact" class="nav-contact">Contact</a>
+          <a href="#cta" class="btn btn-primary btn-small">Get Started</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SECTION 2: HERO -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            Future fintech concept
+          </span>
+
+          <h1>
+            Your Money.
+            <span class="gradient-text">Your Control.</span>
+            Your Future.
+          </h1>
+
+          <p class="hero-lead">
+            Take charge of your financial journey with Wallety. A smarter way to
+            track spending, manage budgets, organize savings, and understand your
+            money — all in one place.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">
+              Explore Wallety
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+
+            <a href="#showcase" class="btn btn-secondary">
+              Discover Our Vision
+              <i data-lucide="play" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="note-dot"></span>
+            Concept preview • Planned for Android, iOS and Web
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-glow" aria-hidden="true"></div>
+
+          <div
+            class="hero-reference-crop"
+            role="img"
+            aria-label="Wallety dashboard concept preview with mobile app interface"
+          >
+            <img
+              src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/331bf385379009.5d79f3c573b8f.jpg"
+              alt="Wallety dashboard concept preview"
+            />
+            <span class="preview-badge">Concept preview</span>
+          </div>
+
+          <div class="floating-card floating-balance" aria-hidden="true">
+            <span class="floating-label">Total balance</span>
+            <strong>$23,846.00</strong>
+            <span class="floating-positive">+12.5% vs last month</span>
+          </div>
+
+          <div class="floating-card floating-income" aria-hidden="true">
+            <span class="floating-label">Income</span>
+            <strong>$4,250.00</strong>
+            <span class="floating-positive">Salary deposit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRODUCT INTRODUCTION -->
+    <section class="section intro-section" id="about">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <span class="eyebrow">
+            <i data-lucide="wallet" aria-hidden="true"></i>
+            Product introduction
+          </span>
+          <h2>Meet Wallety.</h2>
+          <p>
+            Wallety is designed to make personal financial management simpler,
+            clearer, and more accessible. It brings essential money-management
+            tools together in one connected experience.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card reveal">
+            <div class="icon-box">
+              <i data-lucide="eye" aria-hidden="true"></i>
+            </div>
+            <h3>Financial clarity</h3>
+            <p>
+              Understand where your money comes from and where it goes through
+              clear, readable summaries.
+            </p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="icon-box">
+              <i data-lucide="list-checks" aria-hidden="true"></i>
+            </div>
+            <h3>Financial organization</h3>
+            <p>
+              Keep income, expenses, budgets, and savings organized in one
+              consistent place.
+            </p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="icon-box">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+            </div>
+            <h3>Financial awareness</h3>
+            <p>
+              Make more informed decisions through understandable financial
+              insights and visual patterns.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROBLEM AND VISION -->
+    <section class="section problem-section">
+      <div class="container two-column">
+        <div class="challenge-column reveal">
+          <span class="eyebrow">
+            <i data-lucide="circle-help" aria-hidden="true"></i>
+            The challenge
+          </span>
+          <h2>Managing personal finances can become complicated.</h2>
+          <p>
+            People may struggle to keep a clear picture of their money when
+            spending, savings, budgets, and different currencies are scattered
+            across different places.
+          </p>
+
+          <ul class="challenge-list">
+            <li>
+              <i data-lucide="check" aria-hidden="true"></i>
+              Keep track of daily spending.
+            </li>
+            <li>
+              <i data-lucide="check" aria-hidden="true"></i>
+              Understand their financial habits.
+            </li>
+            <li>
+              <i data-lucide="check" aria-hidden="true"></i>
+              Control unnecessary expenses.
+            </li>
+            <li>
+              <i data-lucide="check" aria-hidden="true"></i>
+              Organize savings.
+            </li>
+            <li>
+              <i data-lucide="check" aria-hidden="true"></i>
+              Manage multiple currencies.
+            </li>
+            <li>
+              <i data-lucide="check" aria-hidden="true"></i>
+              See their overall financial position.
+            </li>
+          </ul>
+        </div>
+
+        <div class="vision-card reveal">
+          <span class="eyebrow light">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            The Wallety vision
+          </span>
+          <h2>Make financial management understandable and accessible to everyone.</h2>
+          <p>
+            Wallety intends to bring income, expenses, budgets, savings goals,
+            and financial insights into one convenient platform — so people can
+            build a clearer relationship with their money.
+          </p>
+
+          <div class="vision-highlight">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>
+              A future-focused product concept designed around clarity, control,
+              and confidence.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRODUCT SHOWCASE -->
+    <section class="section showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <span class="eyebrow">
+            <i data-lucide="smartphone" aria-hidden="true"></i>
+            Product showcase
+          </span>
+          <h2>One vision. Three powerful experiences.</h2>
+          <p>
+            Explore how Wallety is being designed to simplify financial
+            management across different devices and moments.
+          </p>
+        </div>
+
+        <div class="showcase-art reveal">
+          <img
+            src="assets/images/mockups/wallety-showcase-reference.png"
+            alt="Wallety mobile app concept screens showing analytics, dashboard, and budget views"
+            loading="lazy"
+          />
+          <span class="showcase-badge">Concept interface preview</span>
+        </div>
+
+        <div class="showcase-labels">
+          <article class="showcase-label reveal">
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+            <div>
+              <h3>Dashboard</h3>
+              <p>Balance, income, expenses, and recent activity in one view.</p>
+            </div>
+          </article>
+
+          <article class="showcase-label reveal">
+            <i data-lucide="receipt-text" aria-hidden="true"></i>
+            <div>
+              <h3>Transactions</h3>
+              <p>Search, filter, and review income and expenses clearly.</p>
+            </div>
+          </article>
+
+          <article class="showcase-label reveal">
+            <i data-lucide="pie-chart" aria-hidden="true"></i>
+            <div>
+              <h3>Financial insights</h3>
+              <p>Understand spending patterns, budgets, and savings progress.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FEATURES -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <span class="eyebrow">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            Planned features
+          </span>
+          <h2>Everything you need to understand your money.</h2>
+          <p>
+            Wallety is being designed around the essential tools people need to
+            organize, understand, and plan their personal finances.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="icon-box">
+              <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+            </div>
+            <h3>Income and Expense Tracking</h3>
+            <p>Keep track of the money coming in and going out.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box">
+              <i data-lucide="calendar-check" aria-hidden="true"></i>
+            </div>
+            <h3>Smart Budget Planning</h3>
+            <p>Create spending limits and monitor your financial plans.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box">
+              <i data-lucide="target" aria-hidden="true"></i>
+            </div>
+            <h3>Savings Goals</h3>
+            <p>Set financial targets and follow your progress.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box">
+              <i data-lucide="globe-2" aria-hidden="true"></i>
+            </div>
+            <h3>Multi-Currency Support</h3>
+            <p>Manage financial records in different currencies.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box">
+              <i data-lucide="line-chart" aria-hidden="true"></i>
+            </div>
+            <h3>Financial Analytics</h3>
+            <p>Understand spending patterns through clear visual insights.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box">
+              <i data-lucide="plug" aria-hidden="true"></i>
+            </div>
+            <h3>Connected Financial Experience</h3>
+            <p>
+              A future vision for authorized automatic transaction
+              synchronization and connected financial services.
+            </p>
+          </article>
+        </div>
+
+        <p class="feature-disclaimer reveal">
+          Features shown are planned product capabilities and concept previews.
+          They are not presented as already released functionality.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: HOW WALLETY WORKS -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <span class="eyebrow">
+            <i data-lucide="route" aria-hidden="true"></i>
+            How Wallety works
+          </span>
+          <h2>Simple by design.</h2>
+          <p>
+            A clear three-step approach to building a better understanding of
+            your money.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-number">01</span>
+            <div class="step-preview" aria-hidden="true">
+              <div class="mini-row">
+                <span class="mini-dot purple"></span>
+                <span class="mini-line"></span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-dot green"></span>
+                <span class="mini-line short"></span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-dot pink"></span>
+                <span class="mini-line"></span>
+              </div>
+            </div>
+            <h3>Organize</h3>
+            <p>Bring your financial records together.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-number">02</span>
+            <div class="step-preview chart-preview" aria-hidden="true">
+              <span style="height: 45%"></span>
+              <span style="height: 70%"></span>
+              <span style="height: 55%"></span>
+              <span style="height: 90%"></span>
+            </div>
+            <h3>Understand</h3>
+            <p>Explore your income, expenses, and financial patterns.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-number">03</span>
+            <div class="step-preview progress-preview" aria-hidden="true">
+              <div class="progress-track">
+                <span style="width: 72%"></span>
+              </div>
+              <div class="progress-label">Savings goal</div>
+            </div>
+            <h3>Plan</h3>
+            <p>Create budgets and savings goals with greater clarity.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PLATFORMS -->
+    <section class="section platforms-section" id="platforms">
+      <div class="container two-column platform-layout">
+        <div class="platform-copy reveal">
+          <span class="eyebrow">
+            <i data-lucide="monitor-smartphone" aria-hidden="true"></i>
+            Multi-platform vision
+          </span>
+          <h2>Your finances, wherever you are.</h2>
+          <p>
+            Wallety is intended to support a consistent experience across
+            Android smartphones, iPhones, and web browsers.
+          </p>
+
+          <div class="platform-list">
+            <div class="platform-item">
+              <i data-lucide="smartphone" aria-hidden="true"></i>
+              <span>Android smartphones</span>
+            </div>
+            <div class="platform-item">
+              <i data-lucide="apple" aria-hidden="true"></i>
+              <span>iPhones</span>
+            </div>
+            <div class="platform-item">
+              <i data-lucide="monitor" aria-hidden="true"></i>
+              <span>Web browsers</span>
+            </div>
+          </div>
+
+          <p class="small-note">
+            Platform experiences shown are planned concepts, not currently
+            released applications.
+          </p>
+        </div>
+
+        <div class="platform-visual reveal" aria-label="Wallety multi-device concept preview">
+          <div class="device laptop">
+            <div class="device-screen">
+              <div class="mini-topbar">
+                <span class="mini-brand">Wallety</span>
+                <span class="mini-pill">Overview</span>
+              </div>
+              <div class="mini-dashboard">
+                <div class="mini-balance">
+                  <span>Total balance</span>
+                  <strong>$15,077.73</strong>
+                </div>
+                <div class="mini-chart">
+                  <span style="height: 40%"></span>
+                  <span style="height: 72%"></span>
+                  <span style="height: 55%"></span>
+                  <span style="height: 88%"></span>
+                  <span style="height: 64%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="device tablet">
+            <div class="device-screen">
+              <div class="mini-topbar">
+                <span class="mini-brand">Wallety</span>
+              </div>
+              <div class="mini-card">
+                <span>Budget</span>
+                <strong>$75,967</strong>
+                <div class="mini-bar"><span style="width: 76%"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="device phone">
+            <div class="device-screen">
+              <div class="mini-topbar">
+                <span class="mini-brand">Wallety</span>
+              </div>
+              <div class="mini-card">
+                <span>Balance</span>
+                <strong>$23,846</strong>
+                <div class="mini-sparkline"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: PRIVACY AND TRUST -->
+    <section class="section privacy-section">
+      <div class="container">
+        <div class="privacy-card reveal">
+          <div class="privacy-copy">
+            <span class="eyebrow">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              Privacy and trust
+            </span>
+            <h2>Your financial information deserves care.</h2>
+            <p>
+              Protecting personal financial information is a core development
+              priority for Wallety. The product vision is being shaped around
+              responsible data handling, secure authentication, and transparent
+              privacy practices.
+            </p>
+          </div>
+
+          <div class="privacy-grid">
+            <div class="privacy-item">
+              <i data-lucide="lock" aria-hidden="true"></i>
+              <span>Protecting personal financial information</span>
+            </div>
+            <div class="privacy-item">
+              <i data-lucide="key-round" aria-hidden="true"></i>
+              <span>Secure authentication priorities</span>
+            </div>
+            <div class="privacy-item">
+              <i data-lucide="database" aria-hidden="true"></i>
+              <span>Responsible data handling</span>
+            </div>
+            <div class="privacy-item">
+              <i data-lucide="eye" aria-hidden="true"></i>
+              <span>Transparent privacy practices</span>
+            </div>
+          </div>
+
+          <p class="small-note">
+            These are development priorities. Wallety does not claim verified
+            security certifications, bank partnerships, or compliance standards
+            at this concept stage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: FINAL CTA -->
+    <section class="section cta-section" id="cta">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="eyebrow light">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            The Wallety vision
+          </span>
+          <h2>Start building a smarter relationship with money.</h2>
+          <p>
+            Discover the vision behind Wallety and the future of simpler personal
+            finance management.
+          </p>
+          <a href="#home" class="btn btn-white">
+            Explore the Wallety Vision
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 11: FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark">W</span>
+          <span class="brand-name">Wallety</span>
+        </a>
+        <p>
+          A future personal finance concept designed to make money management
+          clearer, more organized, and more accessible.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navigation</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Product</h3>
+        <a href="#showcase">Product Showcase</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#cta">Vision</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <span>Contact information placeholder</span>
+        <span>Social media placeholders</span>
+        <span>Available soon</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Wallety. Concept project.</span>
+      <span>Your money. Your control. Your future.</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    /* =========================================================
+       NAVIGATION
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      const header = document.getElementById("siteHeader");
+      const toggle = document.querySelector(".nav-toggle");
+      const navLinks = document.getElementById("navLinks");
+
+      if (header && toggle && navLinks) {
+        const setMenuState = (open) => {
+          navLinks.classList.toggle("open", open);
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation menu" : "Open navigation menu"
+          );
+
+          toggle.innerHTML = open
+            ? '<i data-lucide="x" aria-hidden="true"></i>'
+            : '<i data-lucide="menu" aria-hidden="true"></i>';
+
+          if (window.lucide) {
+            window.lucide.createIcons();
+          }
+        };
+
+        toggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.contains("open");
+          setMenuState(!isOpen);
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 960) {
+              setMenuState(false);
+            }
+          });
+        });
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            header.classList.toggle("scrolled", window.scrollY > 12);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 960 && navLinks.classList.contains("open")) {
+            setMenuState(false);
+          }
+        });
+      }
+    });
+
+    /* =========================================================
+       SCROLL REVEAL ANIMATIONS
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      const revealElements = document.querySelectorAll(".reveal");
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (!revealElements.length) return;
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach((element) => element.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -40px 0px",
+        }
+      );
+
+      revealElements.forEach((element) => observer.observe(element));
+    });
+
+    /* =========================================================
+       MAIN — Lucide icons + footer year
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const yearElement = document.getElementById("year");
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+</body>
+</html>
